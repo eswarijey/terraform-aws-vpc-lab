@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="900" viewBox="0 0 1040 900">
+<title>Dev VPC • customer requests and patch downloads</title>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#1265ac"/></marker></defs>
+<rect width="1040" height="900" fill="#f7fafc"/>
+<g font-family="Arial, sans-serif" text-anchor="middle"><text x="520" y="34" font-size="23" fill="#173552" font-weight="700">Customer on the internet</text>
+<rect x="20" y="90" width="1000" height="670" rx="13" fill="white" stroke="#274a68" stroke-width="2" />
+<text x="188" y="124" font-size="19" fill="#173552" font-weight="700">DEV VPC   ·   10.0.0.0/16</text>
+<rect x="395" y="73" width="250" height="46" rx="13" fill="#173552" stroke="#cbd9e6" stroke-width="2" />
+<text x="520" y="102" font-size="19" fill="white" font-weight="700">Internet gateway</text>
+<path d="M520 43V73" stroke="#1265ac" stroke-width="3" marker-end="url(#tip)"/><path d="M520 119V221" stroke="#1265ac" stroke-width="3" marker-end="url(#tip)"/><text x="595" y="150" font-size="16" fill="#1265ac" font-weight="700">HTTPS 443</text>
+<text x="275" y="167" font-size="19" fill="#375773" font-weight="700">us-east-1a</text>
+<rect x="52" y="182" width="446" height="135" rx="13" fill="#e1f6ef" stroke="#cbd9e6" stroke-width="2" />
+<text x="275" y="210" font-size="18" fill="#173552" font-weight="700">public_a    ·    10.0.1.0/24</text>
+<text x="275" y="302" font-size="16" fill="#173552" font-weight="500">Public route   →   Internet gateway</text>
+<rect x="52" y="382" width="446" height="135" rx="13" fill="#e6f2ff" stroke="#cbd9e6" stroke-width="2" />
+<text x="275" y="410" font-size="18" fill="#173552" font-weight="700">app_a    ·    10.0.11.0/24</text>
+<rect x="90" y="423" width="370" height="56" rx="13" fill="white" stroke="#587493" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="275" y="458" font-size="19" fill="#173552" font-weight="700">Private EC2   ·   App SG</text>
+<text x="275" y="502" font-size="16" fill="#173552" font-weight="500">Default route   →   NAT in public_a</text>
+<rect x="52" y="582" width="446" height="135" rx="13" fill="#f1ebff" stroke="#cbd9e6" stroke-width="2" />
+<text x="275" y="610" font-size="18" fill="#173552" font-weight="700">data_a    ·    10.0.21.0/24</text>
+<rect x="90" y="623" width="370" height="56" rx="13" fill="white" stroke="#587493" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="275" y="658" font-size="19" fill="#173552" font-weight="700">Database tier   ·   DB SG</text>
+<text x="275" y="702" font-size="16" fill="#173552" font-weight="500">Local VPC route only</text>
+<path d="M275 317V382" stroke="#1265ac" stroke-width="3" marker-end="url(#tip)"/><path d="M275 517V582" stroke="#1265ac" stroke-width="3" marker-end="url(#tip)"/><text x="388" y="355" font-size="17" fill="#1265ac" font-weight="700">TCP 8080</text>
+<text x="391" y="555" font-size="17" fill="#1265ac" font-weight="700">PostgreSQL 5432</text>
+<text x="765" y="167" font-size="19" fill="#375773" font-weight="700">us-east-1b</text>
+<rect x="542" y="182" width="446" height="135" rx="13" fill="#e1f6ef" stroke="#cbd9e6" stroke-width="2" />
+<text x="765" y="210" font-size="18" fill="#173552" font-weight="700">public_b    ·    10.0.2.0/24</text>
+<text x="765" y="302" font-size="16" fill="#173552" font-weight="500">Public route   →   Internet gateway</text>
+<rect x="542" y="382" width="446" height="135" rx="13" fill="#e6f2ff" stroke="#cbd9e6" stroke-width="2" />
+<text x="765" y="410" font-size="18" fill="#173552" font-weight="700">app_b    ·    10.0.12.0/24</text>
+<rect x="580" y="423" width="370" height="56" rx="13" fill="white" stroke="#587493" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="765" y="458" font-size="19" fill="#173552" font-weight="700">Private EC2   ·   App SG</text>
+<text x="765" y="502" font-size="16" fill="#173552" font-weight="500">Default route   →   NAT in public_a</text>
+<rect x="542" y="582" width="446" height="135" rx="13" fill="#f1ebff" stroke="#cbd9e6" stroke-width="2" />
+<text x="765" y="610" font-size="18" fill="#173552" font-weight="700">data_b    ·    10.0.22.0/24</text>
+<rect x="580" y="623" width="370" height="56" rx="13" fill="white" stroke="#587493" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="765" y="658" font-size="19" fill="#173552" font-weight="700">Database tier   ·   DB SG</text>
+<text x="765" y="702" font-size="16" fill="#173552" font-weight="500">Local VPC route only</text>
+<path d="M765 317V382" stroke="#1265ac" stroke-width="3" marker-end="url(#tip)"/><path d="M765 517V582" stroke="#1265ac" stroke-width="3" marker-end="url(#tip)"/><text x="878" y="355" font-size="17" fill="#1265ac" font-weight="700">TCP 8080</text>
+<text x="881" y="555" font-size="17" fill="#1265ac" font-weight="700">PostgreSQL 5432</text>
+<rect x="175" y="222" width="690" height="57" rx="13" fill="white" stroke="#587493" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="520" y="257" font-size="20" fill="#173552" font-weight="700">One internet-facing ALB across both subnets   ·   ALB SG</text>
+<text x="520" y="745" font-size="16" fill="#173552" font-weight="500">Dashed boxes show planned workloads and security groups. Each arrow shows a new connection.</text>
+<rect x="20" y="780" width="1000" height="98" rx="13" fill="#fff3de" stroke="#edc47e" stroke-width="2" />
+<text x="520" y="811" font-size="19" fill="#86460b" font-weight="700">Outbound updates from either application subnet</text>
+<text x="520" y="849" font-size="18" fill="#86460b" font-weight="500">Private EC2   →   HTTPS 443   →   NAT gateway in public_a   →   Internet gateway   →   Internet</text>
+</g></svg>

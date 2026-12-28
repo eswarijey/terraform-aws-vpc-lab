@@ -1,0 +1,14 @@
+project_name       = "vpc-lab"
+environment        = "test"
+aws_region         = "us-east-1"
+aws_profile        = "test"
+aws_account_id     = "000000000000" # Replace with the test account ID.
+vpc_cidr           = "10.1.0.0/16"
+enable_nat_gateway = false
+enable_private_ec2 = false
+
+tags = {
+  Environment = "test"
+  AppTeam     = "AccountPlatform"
+  ManagedBy   = "Terraform"
+}
