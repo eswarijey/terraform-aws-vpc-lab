@@ -58,7 +58,7 @@ Security groups allow replies to tracked connections. The database can reply wit
 
 ## Run the lab
 
-Use Terraform >= 1.5 and a separate AWS CLI profile for each account. [Dev](environments/dev) and [test](environments/test) use the same seven modules with separate local state. Test uses 10.1.0.0/16 and the same subnet numbering as dev. In test, replace `000000000000` in terraform.tfvars with the intended account ID and verify the `test` profile. The provider checks the account before deployment. The fresh-state instructions below apply to both environments.
+Use Terraform >= 1.5 and a separate AWS CLI profile for each account. [Dev](environments/dev) and [test](environments/test) use the same seven modules with separate local state. Test uses 10.1.0.0/16 and the same subnet numbering as dev. In test, replace `000000000000` in terraform.tfvars with the intended account ID and verify the `test` profile. The provider checks the account before deployment.
 
 From the repository root, enter the environment and verify the role and account before applying. Copy the example only if you have no local variables file.
 
@@ -70,17 +70,17 @@ terraform init
 terraform validate
 ```
 
-**First deployment from empty state.** The route association resources currently use AWS subnet IDs as Terraform keys. Those IDs become available after subnet creation. For a fresh dev deployment, review and apply this initial subset once. Skip this step when the six subnets already exist in state.
-
-```bash
-terraform apply -target=module.subnet
-```
-
-Then review the complete plan and apply it from the same directory.
+**First deployment from empty state.** In dev, the route-tables module uses logical subnet names as keys, so a full plan works before subnet IDs exist. Review the full plan and apply normally; a targeted subnet apply is not required.
 
 ```bash
 terraform plan
 terraform apply
+```
+
+Test uses route-tables module v1.0.0. Run a full plan there first; if Terraform reports an invalid `for_each` argument because subnet IDs are unknown, apply the subnet module once, then plan and apply the full configuration. Skip the targeted step when the full plan succeeds or the subnets already exist in state.
+
+```bash
+terraform plan
 ```
 
 If AWS reports `Resource.AlreadyAssociated`, check for an explicit subnet association outside Terraform state. Implicit main-table routing is normal. Import only a confirmed unmanaged explicit association before changing its target.
