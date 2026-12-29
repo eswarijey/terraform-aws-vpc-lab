@@ -9,6 +9,7 @@ tfplan
 .env
 *.pem
 !*.tfvars.example
+!environments/dev/terraform.tfvars
 crash.log
 crash.*.log
 .DS_Store
